@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tek17 kopilot Speckle Viewer</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@gradio/client@0.19.1/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script type="module" crossorigin src="/assets/index-F7CY03HR.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CB5Dmq28.css">
+</head>
+<body>
+    <div id="speckle-viewer"></div>
+
+    <div class="toolbar">
+      <button id="select-btn" class="tool-btn" title="Select"><i class="fas fa-mouse-pointer"></i></button>
+      <button id="measure-btn" class="tool-btn" title="Measure"><i class="fas fa-ruler"></i></button>
+      <!-- section Box Button -->
+      <button id="section-btn" class="tool-btn" title="Section Box"><i class="fas fa-cube"></i></button>
+      <button id="clear-btn" class="tool-btn" title="Clear"><i class="fas fa-trash-alt"></i></button>
+    </div>
+    
+    <div id="measurement-info-panel" class="info-panel measurement-info" style="display: none;"></div>
+    
+    <div id="right-info-panel-container" class="info-panel" style="display: none;">
+        <div class="panel-toggle">
+            <button id="toggle-to-metadata" class="toggle-btn active" title="Show Metadata">Metadata</button>
+            <button id="toggle-to-llm" class="toggle-btn" title="Show LLM Output">LLM Output</button>
+        </div>
+        <div id="selection-info-panel" class="panel-content" style="display: block;"></div>
+        <div id="llm-output-panel" class="panel-content" style="display: none;"></div>
+    </div>
+
+    <div id="llm-prompt-window">
+        <div class="prompt-header">
+            <span>Ask a question</span>
+            <div id="context-status-display" class="context-status">No context loaded</div>
+        </div>
+        <textarea id="llm-prompt-input" placeholder="Enter your question here..."></textarea>
+        <div class="prompt-options">
+            <label>
+                <input type="checkbox" id="include-all-measurements-toggle"> Include all measurements
+            </label>
+            <label>
+                <input type="checkbox" id="use-regulations-toggle"> Use Regulations
+            </label>
+        </div>
+        <button id="send-to-llm-btn">Send</button>
+    </div>
+
+    <a id="watermark-link" href="https://www.dariusnarmontas.com" target="_blank" rel="noopener noreferrer">
+        www.dariusnarmontas.com
+    </a>
+    
+</body>
+</html>
